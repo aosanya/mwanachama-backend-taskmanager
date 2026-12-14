@@ -93,11 +93,11 @@ func TestReleaseAsBlockedAddsBlockedDropsReadyWritesTheEntryAndMovesTheIssueToTo
 
 func TestReleaseAsSinbinAddsSinbinDropsReadyAndKeepsEveryOtherTag(t *testing.T) {
 	h := releaseHub(t)
-	id := releaseIssue(t, h, "Too big", "Ready", "backend", "hungarian-municipality")
+	id := releaseIssue(t, h, "Too big", "Ready", "backend", "sample-project")
 
 	body := h.expect(http.StatusOK, "mover", "POST", "/tasks/"+id+"/release", map[string]any{"mode": "sinbin", "reason": "stopped at the input cap"})
 
-	if sortedTags(body["tags"]) != "Sinbin,backend,hungarian-municipality" || body["step"] != "To do" || body["status"] != "pending" {
+	if sortedTags(body["tags"]) != "Sinbin,backend,sample-project" || body["step"] != "To do" || body["status"] != "pending" {
 		t.Errorf("the reply is %v", body)
 	}
 	notes := h.notesAs("owner", "/tasks/"+id+"/notes")
